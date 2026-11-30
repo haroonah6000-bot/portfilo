@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Haroon Ahmed — BSCS student, aspiring full-stack web developer, and French and German language enthusiast.">
+  <title>Haroon Ahmed | Personal Portfolio</title>
+  <style>
+    :root {
+      --ink: #172033;
+      --muted: #647089;
+      --paper: #f6f7fb;
+      --white: #ffffff;
+      --blue: #3157d5;
+      --blue-dark: #203da5;
+      --line: #e5e9f2;
+      --mint: #dff5ed;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1100px, 90%); margin: auto; }
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(255,255,255,.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { font-weight: 800; letter-spacing: -.5px; font-size: 1.1rem; }
+    .brand span { color: var(--blue); }
+    .navlinks { display: flex; gap: 25px; color: var(--muted); font-size: .92rem; }
+    .navlinks a:hover { color: var(--blue); }
+    .hero { padding: 92px 0 82px; background: radial-gradient(circle at 85% 15%, #e3eaff 0, transparent 32%), var(--white); }
+    .hero-grid { display: grid; grid-template-columns: 1.35fr .65fr; gap: 55px; align-items: center; }
+    .eyebrow { color: var(--blue); font-size: .78rem; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; }
+    h1 { font-size: clamp(2.8rem, 6vw, 5rem); line-height: 1.05; letter-spacing: -3px; margin: 15px 0 20px; }
+    h1 span { color: var(--blue); }
+    .intro { max-width: 650px; color: var(--muted); font-size: 1.12rem; }
+    .actions { display: flex; gap: 13px; flex-wrap: wrap; margin-top: 30px; }
+    .btn { display: inline-block; padding: 12px 20px; border-radius: 9px; font-weight: 700; font-size: .92rem; }
+    .primary { background: var(--blue); color: white; }
+    .primary:hover { background: var(--blue-dark); }
+    .secondary { border: 1px solid var(--line); background: white; }
+    .profile-card { background: var(--ink); color: white; border-radius: 22px; padding: 30px; box-shadow: 0 20px 55px rgba(23,32,51,.15); }
+    .monogram { width: 76px; height: 76px; border-radius: 20px; display: grid; place-items: center; background: linear-gradient(135deg,#8da8ff,#c2d0ff); color: #18295f; font-size: 1.8rem; font-weight: 900; margin-bottom: 25px; }
+    .profile-card h2 { margin: 0 0 5px; font-size: 1.45rem; }
+    .profile-card p { color: #c2cbe0; margin: 0; }
+    .mini-line { height: 1px; background: #39445b; margin: 24px 0; }
+    .quick-fact { display: flex; justify-content: space-between; gap: 12px; margin: 12px 0; font-size: .9rem; }
+    .quick-fact span:first-child { color: #aeb9d0; }
+    section { padding: 76px 0; }
+    .section-head { max-width: 650px; margin-bottom: 34px; }
+    .section-head h2 { font-size: clamp(1.9rem, 4vw, 2.7rem); line-height: 1.15; letter-spacing: -1.2px; margin: 8px 0 12px; }
+    .section-head p { color: var(--muted); margin: 0; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .panel { background: var(--white); border: 1px solid var(--line); border-radius: 16px; padding: 27px; }
+    .panel h3 { margin: 0 0 10px; }
+    .panel p { color: var(--muted); margin: 0; }
+    .tag-list { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 17px; }
+    .tag { background: #eef2ff; color: #304db3; border-radius: 7px; padding: 7px 11px; font-size: .83rem; font-weight: 650; }
+    .skills { background: #fff; }
+    .skill-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 17px; }
+    .skill { padding: 23px; border: 1px solid var(--line); border-radius: 14px; }
+    .skill .symbol { font-size: 1.45rem; }
+    .skill h3 { margin: 9px 0 5px; }
+    .skill p { color: var(--muted); margin: 0; font-size: .93rem; }
+    .project-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 20px; }
+    .project { background: white; border: 1px solid var(--line); border-radius: 16px; padding: 25px; }
+    .project small { color: var(--blue); font-weight: 800; letter-spacing: 1px; text-transform: uppercase; }
+    .project h3 { margin: 8px 0; }
+    .project p { color: var(--muted); margin: 0 0 15px; }
+    .note { font-size: .84rem; color: var(--muted); margin-top: 18px; }
+    .language-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 18px; }
+    .language { background: var(--mint); border-radius: 15px; padding: 24px; }
+    .language:nth-child(2) { background: #e8edff; }
+    .language h3 { margin: 0 0 4px; font-size: 1.25rem; }
+    .language p { margin: 0; color: #526078; }
+    .contact { background: var(--ink); color: white; }
+    .contact .section-head p { color: #bdc7dc; }
+    .contact-card { display: flex; justify-content: space-between; align-items: center; gap: 25px; flex-wrap: wrap; background: #222e46; border: 1px solid #3b4964; border-radius: 17px; padding: 27px; }
+    .contact-card p { margin: 4px 0 0; color: #bdc7dc; }
+    footer { padding: 22px 0; background: #111a2a; color: #aeb9d0; font-size: .85rem; text-align: center; }
+    @media (max-width: 760px) {
+      .hero-grid, .about-grid, .skill-grid, .project-grid, .language-grid { grid-template-columns: 1fr; }
+      .hero { padding: 65px 0; }
+      .navlinks { gap: 12px; font-size: .8rem; }
+      .navlinks a:nth-child(2), .navlinks a:nth-child(3) { display: none; }
+      h1 { letter-spacing: -1.8px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="wrap">
+      <a class="brand" href="#home">HAROON<span>.</span></a>
+      <div class="navlinks">
+        <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">Student • Developer • Language Learner</div>
+          <h1>Hi, I'm Haroon <span>Ahmed.</span></h1>
+          <p class="intro">I’m a Computer Science student at Air University Islamabad with a passion for building useful digital experiences. I enjoy combining technology, creativity, and communication to turn ideas into practical solutions.</p>
+          <div class="actions">
+            <a class="btn primary" href="#projects">Explore my work</a>
+            <a class="btn secondary" href="#contact">Get in touch</a>
+          </div>
+        </div>
+        <aside class="profile-card">
+          <div class="monogram">HA</div>
+          <h2>Haroon Ahmed</h2>
+          <p>BS Computer Science · Air University Islamabad</p>
+          <div class="mini-line"></div>
+          <div class="quick-fact"><span>Focus</span><strong>Full-Stack Development</strong></div>
+          <div class="quick-fact"><span>Languages</span><strong>French & German</strong></div>
+          <div class="quick-fact"><span>Mindset</span><strong>Curious & solution-focused</strong></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">A little about me</div>
+          <h2>Technology is how I turn curiosity into something useful.</h2>
+          <p>I’m interested in how websites work behind the scenes as much as how they look and feel to the people using them.</p>
+        </div>
+        <div class="about-grid">
+          <div class="panel">
+            <h3>My background</h3>
+            <p>I’m pursuing a Bachelor of Science in Computer Science (BSCS) at Air University, Islamabad. My studies are helping me build a foundation in computing, logical thinking, and problem-solving. Alongside university work, I’m developing my skills in modern web technologies.</p>
+          </div>
+          <div class="panel">
+            <h3>What motivates me</h3>
+            <p>I like learning by doing: exploring a new tool, building a small project, finding what can be improved, and trying again. I value clear communication, consistency, and the ability to learn from feedback.</p>
+            <div class="tag-list"><span class="tag">Problem-solving</span><span class="tag">Creative thinking</span><span class="tag">Teamwork</span><span class="tag">Continuous learning</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="skills" id="skills">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">My toolkit</div>
+          <h2>Skills I’m building and putting into practice.</h2>
+          <p>A mix of technical interests and people skills that help me approach projects from more than one angle.</p>
+        </div>
+        <div class="skill-grid">
+          <article class="skill"><div class="symbol">⌨️</div><h3>Frontend Development</h3><p>Creating responsive, accessible interfaces with HTML, CSS, JavaScript, and modern design principles.</p></article>
+          <article class="skill"><div class="symbol">⚙️</div><h3>Backend Development</h3><p>Learning server-side logic, APIs, databases, and how the different parts of a web application connect.</p></article>
+          <article class="skill"><div class="symbol">🧩</div><h3>Problem-solving</h3><p>Breaking a large challenge into smaller steps and working through it with logic and patience.</p></article>
+          <article class="skill"><div class="symbol">🌍</div><h3>French</h3><p>Advanced language ability, with an interest in clear conversation and cross-cultural communication.</p></article>
+          <article class="skill"><div class="symbol">🇩🇪</div><h3>German</h3><p>Advanced language ability and a passion for connecting with people across cultures.</p></article>
+          <article class="skill"><div class="symbol">🤝</div><h3>Communication & teamwork</h3><p>Sharing ideas, listening carefully, adapting to feedback, and contributing positively to a team.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Selected work</div>
+          <h2>Ideas worth building.</h2>
+          <p>These are portfolio project concepts you can develop for your lab work. Replace them with your own completed projects as you build them.</p>
+        </div>
+        <div class="project-grid">
+          <article class="project"><small>Web design concept</small><h3>Personal Portfolio Website</h3><p>A responsive personal website that introduces my background, highlights my skills, and gives visitors a simple way to contact me.</p><div class="tag-list"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Responsive design</span></div></article>
+          <article class="project"><small>Full-stack concept</small><h3>Student Task Manager</h3><p>A simple productivity application concept where students can organise assignments, set deadlines, and track their progress.</p><div class="tag-list"><span class="tag">JavaScript</span><span class="tag">Database</span><span class="tag">CRUD</span></div></article>
+        </div>
+        <p class="note">Note: The project descriptions above are suggested concepts, not claims of completed client work.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Beyond code</div>
+          <h2>Languages open doors.</h2>
+          <p>Learning languages has taught me to be patient, notice details, and appreciate different ways of thinking.</p>
+        </div>
+        <div class="language-grid">
+          <div class="language"><h3>Bonjour — French</h3><p>Advanced / expert-level proficiency · Interested in conversation, culture, and communication.</p></div>
+          <div class="language"><h3>Guten Tag — German</h3><p>Advanced / expert-level proficiency · Interested in language, culture, and international connections.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Let's connect</div>
+          <h2>Have an idea or opportunity?</h2>
+          <p>I’m always interested in learning, collaborating, and discussing ideas around technology and the web.</p>
+        </div>
+        <div class="contact-card">
+          <div><strong>Haroon Ahmed</strong><p>BSCS Student · Air University Islamabad</p></div>
+          <a class="btn primary" href="mailto:your.email@example.com">Email me</a>
+        </div>
+        <p class="note" style="color:#bdc7dc">Before submitting, replace the sample email address with your real email and add your GitHub or LinkedIn profile links if you have them.</p>
+      </div>
+    </section>
+  </main>
+  <footer>© 2026 Haroon Ahmed · Designed with curiosity and a love for learning.</footer>
+</body>
+</html>
